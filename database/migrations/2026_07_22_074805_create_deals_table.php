@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignUuid('lead_id')->constrained('leads')->onDelete('cascade');
             $table->string('product_service');
             $table->decimal('budget', 10, 2);
-            $table->enum('status', array_column(DealStatus::cases(), 'value'))->default('pending');
+            $table->enum('status', ['pending', 'won', 'lost'])->default('pending');
             $table->text('notes')->nullable();
             $table->timestamps();
         });

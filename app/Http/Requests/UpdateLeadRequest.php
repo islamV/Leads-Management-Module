@@ -19,7 +19,7 @@ class UpdateLeadRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['nullable', 'email', 'max:255', "unique:leads,email,{$leadId}"],
-            'phone' => ['required', 'string', 'max:20'],
+            'phone' => ['required', 'string', 'max:20' , "unique:leads,phone,{$leadId}"],
             'address' => ['nullable', 'string', 'max:500'],
             'notes' => ['nullable', 'string'],
         ];

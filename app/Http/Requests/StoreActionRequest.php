@@ -18,7 +18,7 @@ class StoreActionRequest extends FormRequest
     {
         return [
             'type' => ['required', Rule::enum(ActionType::class)],
-            'scheduled_at' => ['required', 'date'],
+            'scheduled_at' => ['required', 'date', 'after_or_equal:today'], // today , future date
             'notes' => ['nullable', 'string'],
         ];
     }

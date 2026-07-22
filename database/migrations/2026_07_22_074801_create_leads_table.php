@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('leads', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->string('name');
-            $table->string('phone');
-            $table->string('email')->nullable();
+            $table->string('name')->unique();
+            $table->string('phone')->unique();
+            $table->string('email')->unique()->nullable();
             $table->string('address')->nullable();
             $table->text('notes')->nullable();
             $table->timestamps();

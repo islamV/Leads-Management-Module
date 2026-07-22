@@ -15,7 +15,7 @@ return new class extends Migration
         Schema::create('actions', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('deal_id')->constrained('deals')->onDelete('cascade');
-            $table->enum('type', array_column(ActionType::cases(), 'value'));
+            $table->enum('type', ['call', 'meeting'])->default('call');
             $table->dateTime('scheduled_at');
             $table->text('notes')->nullable();
             $table->timestamps();
