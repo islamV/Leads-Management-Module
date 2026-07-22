@@ -13,9 +13,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('actions', function (Blueprint $table) {
-            $table->id();
-            // Deal, Type (Call/Meeting), Date & Time, Notes.
-            $table->foreignId('deal_id')->constrained('deals')->onDelete('cascade');
+            $table->uuid('id')->primary();
+            $table->foreignUuid('deal_id')->constrained('deals')->onDelete('cascade');
             $table->enum('type', array_column(ActionType::cases(), 'value'));
             $table->dateTime('scheduled_at');
             $table->text('notes')->nullable();

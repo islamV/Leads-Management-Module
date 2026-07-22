@@ -13,8 +13,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('deals', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('lead_id')->constrained('leads')->onDelete('cascade');
+            $table->uuid('id')->primary();
+            $table->foreignUuid('lead_id')->constrained('leads')->onDelete('cascade');
             $table->string('product_service');
             $table->decimal('budget', 10, 2);
             $table->enum('status', array_column(DealStatus::cases(), 'value'))->default('pending');
