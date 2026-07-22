@@ -60,6 +60,16 @@ class DealRepository implements DealRepositoryInterface
     }
 
     /**
+     * Update the status of a deal.
+     */
+    public function updateStatus(Deal $deal, string $status): Deal
+    {
+        $deal->update(['status' => $status]);
+
+        return $deal->fresh();
+    }
+
+    /**
      * Delete a deal.
      */
     public function delete(Deal $deal): bool

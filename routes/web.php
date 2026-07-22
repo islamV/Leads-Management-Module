@@ -22,6 +22,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('leads', LeadController::class);
 
     Route::resource('leads.deals', DealController::class);
+    Route::patch('leads/{lead}/deals/{deal}/status', [DealController::class, 'updateStatus'])->name('leads.deals.status');
 
     Route::resource('leads.deals.actions', ActionController::class);
 });

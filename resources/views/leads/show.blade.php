@@ -70,38 +70,58 @@
                         <a href="{{ route('leads.deals.create', $lead) }}" class="text-indigo-600 underline">Add one.</a>
                     </p>
                 @else
-                    <div class="space-y-4">
-                        @foreach ($lead->deals as $deal)
-                            <div class="border rounded-lg p-4">
-                                <div class="flex items-center justify-between mb-2">
-                                    <div>
-                                        <a href="{{ route('leads.deals.show', [$lead, $deal]) }}" class="font-semibold text-indigo-600 hover:underline">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product / Service</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Budget</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"></th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @foreach ($lead->deals as $deal)
+                                <tr>
+                                    <td class="px-4 py-4 whitespace-nowrap">
+                                        <a href="{{ route('leads.deals.show', [$lead, $deal]) }}" class="font-medium text-indigo-600 hover:underline">
                                             {{ $deal->product_service }}
                                         </a>
-                                        <span class="ml-2 px-2 py-0.5 text-xs rounded-full font-medium
+                                        <div class="text-xs text-gray-500">{{ $deal->actions->count() }} action(s)</div>
+                                    </td>
+                                    <td class="px-4 py-4 whitespace-nowrap font-semibold text-gray-700">${{ number_format($deal->budget, 2) }}</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm space-x-2">
+                                        <a href="{{ route('leads.deals.edit', [$lead, $deal]) }}" class="text-yellow-600 hover:underline">Edit</a>
+                                        <a href="{{ route('leads.deals.actions.create', [$lead, $deal]) }}" class="text-indigo-600 hover:underline">+ Action</a>
+                                        <form method="POST" action="{{ route('leads.deals.destroy', [$lead, $deal]) }}" class="inline"
+                                              onsubmit="return confirm('Delete this deal and all its actions?')">
+                                            @csrf @method('DELETE')
+                                            <button type="submit" class="text-red-600 hover:underline">Delete</button>
+                                        </form>
+                                    </td>
+                                    <td class="px-4 py-4 whitespace-nowrap">
+                                        <span class="px-2 py-0.5 text-xs rounded-full font-medium
                                             @if($deal->status->value === 'won') bg-green-100 text-green-800
                                             @elseif($deal->status->value === 'lost') bg-red-100 text-red-800
                                             @else bg-yellow-100 text-yellow-800 @endif">
                                             {{ ucfirst($deal->status->value) }}
                                         </span>
-                                    </div>
-                                    <div class="text-sm font-semibold text-gray-700">${{ number_format($deal->budget, 2) }}</div>
-                                </div>
-                                <div class="text-xs text-gray-500 mb-3">
-                                    {{ $deal->actions->count() }} action(s)
-                                </div>
-                                <div class="flex gap-2 text-sm">
-                                    <a href="{{ route('leads.deals.edit', [$lead, $deal]) }}" class="text-yellow-600 hover:underline">Edit</a>
-                                    <a href="{{ route('leads.deals.actions.create', [$lead, $deal]) }}" class="text-indigo-600 hover:underline">+ Action</a>
-                                    <form method="POST" action="{{ route('leads.deals.destroy', [$lead, $deal]) }}" class="inline"
-                                          onsubmit="return confirm('Delete this deal and all its actions?')">
-                                        @csrf @method('DELETE')
-                                        <button type="submit" class="text-red-600 hover:underline">Delete</button>
-                                    </form>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
+                                    </td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm">
+                                        <form method="POST" action="{{ route('leads.deals.status', [$lead, $deal]) }}" class="flex items-center gap-1">
+                                            @csrf @method('PATCH')
+                                            <select name="status" class="text-xs border border-gray-300 rounded px-1 py-0.5">
+                                                @foreach (App\Enums\DealStatus::cases() as $s)
+                                                    <option value="{{ $s->value }}" @selected($deal->status === $s)>{{ ucfirst($s->value) }}</option>
+                                                @endforeach
+                                            </select>
+                                            <button type="submit" class="text-indigo-600 hover:underline text-xs font-medium">Change</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
                 @endif
             </div>
 

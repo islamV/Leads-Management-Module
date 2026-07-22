@@ -60,6 +60,14 @@ class DealService
     }
 
     /**
+     * Update the status of a deal.
+     */
+    public function updateStatus(Deal $deal, string $status): Deal
+    {
+        return $this->deals->updateStatus($deal, $status);
+    }
+
+    /**
      * Delete a deal and its cascaded actions.
      */
     public function delete(Deal $deal): bool

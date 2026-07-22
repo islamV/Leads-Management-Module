@@ -42,6 +42,11 @@ interface DealRepositoryInterface
     public function update(Deal $deal, array $data): Deal;
 
     /**
+     * Update the status of a deal.
+     */
+    public function updateStatus(Deal $deal, string $status): Deal;
+
+    /**
      * Delete a deal.
      */
     public function delete(Deal $deal): bool;

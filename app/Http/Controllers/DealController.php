@@ -9,6 +9,8 @@ use App\Models\Deal;
 use App\Models\Lead;
 use App\Services\DealService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class DealController extends Controller
@@ -57,6 +59,18 @@ class DealController extends Controller
 
         return redirect()->route('leads.deals.show', [$lead, $deal])
             ->with('success', 'Deal updated successfully.');
+    }
+
+    public function updateStatus(Request $request, Lead $lead, Deal $deal): RedirectResponse
+    {
+        $validated = $request->validate([
+            'status' => ['required', Rule::enum(DealStatus::class)],
+        ]);
+
+        $this->dealService->updateStatus($deal, $validated['status']);
+
+        return redirect()->back()
+            ->with('success', 'Deal status updated successfully.');
     }
 
     public function destroy(Lead $lead, Deal $deal): RedirectResponse

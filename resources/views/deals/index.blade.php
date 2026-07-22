@@ -47,13 +47,24 @@
                                                 {{ ucfirst($deal->status->value) }}
                                             </span>
                                         </td>
-                                        <td class="px-6 py-4 whitespace-nowrap text-sm space-x-2">
-                                            <a href="{{ route('leads.deals.edit', [$deal->lead, $deal]) }}" class="text-yellow-600 hover:underline">Edit</a>
-                                            <form method="POST" action="{{ route('leads.deals.destroy', [$deal->lead, $deal]) }}" class="inline"
-                                                  onsubmit="return confirm('Delete this deal?')">
-                                                @csrf @method('DELETE')
-                                                <button type="submit" class="text-red-600 hover:underline">Delete</button>
-                                            </form>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center gap-2">
+                                                <form method="POST" action="{{ route('leads.deals.status', [$deal->lead, $deal]) }}" class="flex items-center gap-1">
+                                                    @csrf @method('PATCH')
+                                                    <select name="status" class="text-xs border border-gray-300 rounded px-1 py-0.5">
+                                                        @foreach (App\Enums\DealStatus::cases() as $s)
+                                                            <option value="{{ $s->value }}" @selected($deal->status === $s)>{{ ucfirst($s->value) }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    <button type="submit" class="text-indigo-600 hover:underline text-xs font-medium">Change</button>
+                                                </form>
+                                                <a href="{{ route('leads.deals.edit', [$deal->lead, $deal]) }}" class="text-yellow-600 hover:underline text-sm">Edit</a>
+                                                <form method="POST" action="{{ route('leads.deals.destroy', [$deal->lead, $deal]) }}" class="inline"
+                                                      onsubmit="return confirm('Delete this deal?')">
+                                                    @csrf @method('DELETE')
+                                                    <button type="submit" class="text-red-600 hover:underline text-sm">Delete</button>
+                                                </form>
+                                            </div>
                                         </td>
                                     </tr>
                                 @endforeach
