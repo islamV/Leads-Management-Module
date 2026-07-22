@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum DealStatus :string
+enum DealStatus: string
 {
     case Pending = 'pending';
     case Won = 'won';

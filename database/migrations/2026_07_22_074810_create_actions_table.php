@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\ActionType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -15,7 +16,7 @@ return new class extends Migration
             $table->id();
             // Deal, Type (Call/Meeting), Date & Time, Notes.
             $table->foreignId('deal_id')->constrained('deals')->onDelete('cascade');
-            $table->enum('type', array_column(\App\Enums\ActionType::cases(), 'value'));
+            $table->enum('type', array_column(ActionType::cases(), 'value'));
             $table->dateTime('scheduled_at');
             $table->text('notes')->nullable();
             $table->timestamps();

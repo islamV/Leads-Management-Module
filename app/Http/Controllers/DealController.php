@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\DealStatus;
 use App\Http\Requests\StoreDealRequest;
 use App\Http\Requests\UpdateDealRequest;
 use App\Models\Deal;
 use App\Models\Lead;
 use App\Services\DealService;
-use App\Enums\DealStatus;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
